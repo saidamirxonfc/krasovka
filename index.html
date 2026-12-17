@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNEAKER ZONE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#101010;color:white}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#181818}
+.logo{font-size:27px;font-weight:bold;color:#ff3434}
+nav a{color:white;text-decoration:none;margin-left:25px}
+nav a:hover{color:#ff3434}
+.hero{padding:90px 8%;min-height:470px;background:linear-gradient(90deg,#111 35%,#222)}
+.hero h1{font-size:55px;max-width:550px}
+.hero p{color:#bbb;margin:20px 0;font-size:18px}
+.btn{display:inline-block;background:#ff3434;color:white;padding:15px 30px;text-decoration:none;border-radius:7px}
+section{padding:55px 8%}
+h2{font-size:32px;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.card{background:#202020;padding:18px;border-radius:12px;transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:190px;object-fit:contain;background:#292929;border-radius:8px}
+.card h3{margin:15px 0}
+.price{color:#ff4545;font-size:21px;font-weight:bold}
+.card button{width:100%;padding:12px;background:#ff3434;color:white;border:0;border-radius:6px;margin-top:12px;cursor:pointer}
+footer{text-align:center;padding:30px;background:#181818;color:#aaa}
+@media(max-width:600px){header{flex-direction:column;gap:18px}nav a{margin:0 7px}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SNEAKER ZONE</div>
+<nav>
+<a href="index.html">Bosh sahifa</a>
+<a href="shop.html">Do‘kon</a>
+<a href="cart.html">Savatcha 🛒</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>O'Z USLUBINGNI TOP!</h1>
+<p>Eng zamonaviy va sifatli krasovkalar faqat bizda.</p>
+<a href="shop.html" class="btn">Xarid qilish →</a>
+</div>
+
+<section>
+<h2>🔥 Mashhur krasovkalar</h2>
+<div class="products" id="products"></div>
+</section>
+
+<footer>© 2026 SNEAKER ZONE | Barcha huquqlar himoyalangan</footer>
+
+<script>
+const shoes=[
+{name:"Nike Air Max",price:850000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{name:"Nike Jordan",price:1200000,img:"https://images.unsplash.com/photo-1556906781-9a412961c28c?w=500"},
+{name:"Adidas Sneakers",price:750000,img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500"}
+];
+document.getElementById("products").innerHTML=shoes.map((s,i)=>`
+<div class="card">
+<img src="${s.img}">
+<h3>${s.name}</h3>
+<p class="price">${s.price.toLocaleString()} so'm</p>
+<button onclick="add(${i})">Savatchaga qo'shish</button>
+</div>`).join("");
+function add(i){
+let c=JSON.parse(localStorage.getItem("cart")||"[]");
+c.push(shoes[i]);
+localStorage.setItem("cart",JSON.stringify(c));
+alert("Savatchaga qo'shildi!");
+}
+</script>
+</body>
+</html>
